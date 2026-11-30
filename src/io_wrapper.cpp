@@ -693,6 +693,11 @@ void export_ma_and_struct_clean(const std::string& maname, MedialMesh& mat) {
   printf("calling export_ma_given..\n");
   std::string ma_path = folder_name + "mat_" + maname + "_" + get_timestamp() + ".ma";
   export_ma_given(ma_path, vertices, edges, faces, true /*is_use_given_name*/);
+  // .ma_struct: same clean MAT + mstructure block (ids mapped to the clean MAT)
+  std::string ms_path = ma_path.substr(0, ma_path.size() - 3) + ".ma_struct";
+  export_ma_given(ms_path, vertices, edges, faces, true /*is_use_given_name*/);
+  export_struct_only(ms_path, map_matv, map_mate, map_matf, mat);
+  printf("saved ma_struct at: %s (%zu structs)\n", ms_path.c_str(), mat.mstructure.size());
 
   ///////////////////////////
   // export intf/extf edges only
