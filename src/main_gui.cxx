@@ -714,6 +714,8 @@ void MainGuiWindow::auto_fix_topo_and_clean() {
   }
   // topo fix may mark some spheres as deleted
   clean_deleted_T1_medial_spheres(*instance_->all_medial_spheres);
+  // ids were reassigned: refresh the corner map, stale ids break fix_se_sphere
+  update_corner_fl2corner(*(instance_->tet_mesh), *(instance_->all_medial_spheres));
   // NOTE: cannot call MainGuiWindow::update_rpd_after_partial() here
   // since we need to re-compute the entire RPD
   instance_->compute_rpd();
@@ -749,6 +751,8 @@ void MainGuiWindow::proj_all_sphere_clean_extf() {
   remove_outside_medial_spheres(*(instance_->sf_mesh),
                                 *(instance_->all_medial_spheres));
   clean_deleted_T1_medial_spheres(*instance_->all_medial_spheres);
+  // ids were reassigned: refresh the corner map, stale ids break fix_se_sphere
+  update_corner_fl2corner(*(instance_->tet_mesh), *(instance_->all_medial_spheres));
 
   // fix extf
   instance_->compute_rpd();
@@ -772,6 +776,8 @@ void MainGuiWindow::proj_sphere_SQEM_clean_extf() {
   remove_outside_medial_spheres(*(instance_->sf_mesh),
                                 *(instance_->all_medial_spheres));
   clean_deleted_T1_medial_spheres(*instance_->all_medial_spheres);
+  // ids were reassigned: refresh the corner map, stale ids break fix_se_sphere
+  update_corner_fl2corner(*(instance_->tet_mesh), *(instance_->all_medial_spheres));
 
   // fix extf
   instance_->compute_rpd();
