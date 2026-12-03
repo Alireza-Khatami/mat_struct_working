@@ -240,7 +240,7 @@ bool export_mesh_obj(const std::string folder_name, const std::string& filename,
   create_dir(folder_name);
   std::string ma_name_full =
       folder_name + filename + "_" + get_timestamp() + ".obj";
-  export_mesh_obj(ma_name_full, vertices, edges, faces, face_flags);
+  return export_mesh_obj(ma_name_full, vertices, edges, faces, face_flags);
 }
 
 // NOTE: obj file is 1-based index!!!
@@ -550,8 +550,8 @@ bool export_convex_cells_obj(
     aint3 one_face = {face[0], face[1], face[2]};
     voro_triangles.push_back(one_face);
   }
-  export_mesh_obj<Vector3>(folder_name, rpd_name, voro_points_vec, {},
-                           voro_triangles, voro_faces_sites);
+  return export_mesh_obj<Vector3>(folder_name, rpd_name, voro_points_vec, {},
+                                  voro_triangles, voro_faces_sites);
 }
 
 // each tet has its own vertices copy
@@ -923,6 +923,7 @@ bool load_mstruct_jun_seam_sheet_helper(
   printf("junc_seam_sheet size: %zu, all_struct_ids size %zu\n",
          junc_seam_sheet.size(), all_struct_ids.size());
   assert(all_struct_ids.size() == junc_seam_sheet.size());
+  return true;
 }
 
 // Store two houdini files:
@@ -1004,6 +1005,7 @@ bool save_mstruct_houdini(const MedialMesh& mmesh, std::string mstruct_name,
   geometry.AddPrimitiveAttribute("mstruct_type", all_struct_types);
   geometry_writer.OutputGeometry(mstruct_all_path, geometry);
   printf("saved houdini file: %s \n", mstruct_all_path.c_str());
+  return true;
 }
 
 void export_spheres_normals(const MedialMesh& mmesh,

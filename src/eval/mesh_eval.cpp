@@ -133,4 +133,5 @@ double eval_mat_intf_mspheres(
   findTopTriangleDistancesWithTangents(
       query_points, vertices, triangles, K, sphere_top_tri_indices,
       sphere_top_tri_dists, sphere_top_tri_tangents);
+  return 0.0;
 }
